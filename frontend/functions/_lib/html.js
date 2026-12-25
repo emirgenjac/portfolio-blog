@@ -1,5 +1,5 @@
 export const SITE_URL = "https://emirgenjac.com";
-export const API_URL = "https://portfolio-blog-it8m.onrender.com";
+export const API_URL = "https://api.emirgenjac.com";
 export const SITE_NAME = "Emir Genjac";
 
 const CRAWLER_UA =

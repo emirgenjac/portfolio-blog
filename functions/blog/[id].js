@@ -1,6 +1,6 @@
 
 const SITE_URL = "https://emirgenjac.com";
-const API_URL = "https://portfolio-blog-it8m.onrender.com";
+const API_URL = "https://api.emirgenjac.com";
 const FALLBACK_IMAGE = `${SITE_URL}/og-card.jpg`;
 const SITE_NAME = "Emir Genjac";
 

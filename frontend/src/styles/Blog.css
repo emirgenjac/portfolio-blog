@@ -51,14 +51,24 @@
   border-color: var(--accent-bright);
 }
 
-.blog_post .post-cover-image {
+.blog_post .post-cover {
+  position: relative;
   width: 100%;
-  height: auto;
+  aspect-ratio: 16 / 9;
   flex-shrink: 0;
+  overflow: hidden;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.blog_post .post-cover-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   object-position: center;
   display: block;
-  border-bottom: 1px solid var(--line);
 }
 
 .blog_post .post-title {
