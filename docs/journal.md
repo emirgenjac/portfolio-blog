@@ -4,6 +4,13 @@ Timestamped notes from the first commit of this project (27.04.2025) through lat
 
 ---
 
+### 25.12.2026.
+
+#### Time: 14:40
+The API is on `api.emirgenjac.com`. Render has the custom domain, Cloudflare proxies that CNAME, and the SPA talks to the new host. Pages Functions fall back to `https://api.emirgenjac.com` instead of the `onrender.com` URL. Production cookies default to `SameSite=Lax` because the SPA and API now share `emirgenjac.com`. CSRF still comes from `GET /auth/csrf` because the cookie stays host-only on the API subdomain.
+
+---
+
 ### 24.10.2026.
 
 #### Time: 15:06

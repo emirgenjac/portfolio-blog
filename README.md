@@ -20,12 +20,15 @@ I wanted to document the whole project from start to finish, to have a clear roa
 | Hosting | Cloudflare Pages, Render, Supabase |
 | CI/CD | GitHub Actions |
 | Domain | [emirgenjac.com](https://emirgenjac.com) (Cloudflare) |
+| API | [api.emirgenjac.com](https://api.emirgenjac.com) (Cloudflare → Render) |
 
 ---
 
 ## Custom domain
 
 The app is on Cloudflare Pages at [emirgenjac.com](https://emirgenjac.com). The name is registered with Cloudflare Registrar and attached as a Pages custom domain to the already existing pages project on Cloudflare. I added a Cloudflare Redirect Rule that redirects `www.emirgenjac.com` to `https://emirgenjac.com`. I came to this idea because i sent someone the URL through Instagram DM's, but got the error message "too many redirects". That happened because Instagram prepends www to the link.
+
+The API is on Render at [api.emirgenjac.com](https://api.emirgenjac.com). That hostname is a Cloudflare proxied CNAME to the Render service, so API traffic goes through this Cloudflare zone first.
 
 ---
 
@@ -47,9 +50,9 @@ Schema is Flyway.
 
 The JWT used to live in `localStorage`. I was still learning what JWT is so I didn't know better. That was a bad decision, so I moved it to an **HttpOnly** cookie. JavaScript never sees the token and it is not returned in the JSON body.
 
-The browser sends that cookie on its own, so CSRF had to be included. Spring sets an `XSRF-TOKEN` cookie; the SPA sends it back as `X-XSRF-TOKEN` on POST/PUT/DELETE. Pages and Render are different sites, so the frontend cannot read that cookie with `document.cookie`. It loads the token from `GET /auth/csrf` instead.
+The browser sends that cookie on its own, so CSRF had to be included. Spring sets an `XSRF-TOKEN` cookie; the SPA sends it back as `X-XSRF-TOKEN` on POST/PUT/DELETE. The SPA and API are different origins, so the frontend cannot read that cookie with `document.cookie`. It loads the token from `GET /auth/csrf` instead.
 
-Cookies in prod: `Secure; SameSite=None` (cross-site). Locally: `SameSite=Lax` without `Secure`. CORS origins come from env. Login is limited to 5 attempts per IP per minute. Security headers are set on the API and on the SPA (`_headers`).
+Cookies in prod: `Secure; SameSite=Lax` (`emirgenjac.com` and `api.emirgenjac.com` are same-site). Locally: `SameSite=Lax` without `Secure`. CORS origins come from env. Login is limited to 5 attempts per IP per minute. Security headers are set on the API and on the SPA (`_headers`).
 
 ---
 
@@ -100,7 +103,8 @@ Keeping environment variables safe was very important, since there were so many.
 | `JWT_SECRET` | API | Signing key |
 | `SPRING_PROFILES_ACTIVE` | API | `prod` in production |
 | `APP_CORS_ALLOWED_ORIGINS` | API | Frontend origin |
-| `REACT_APP_API_URL` | SPA build | API origin  |
+| `REACT_APP_API_URL` | SPA build | API origin (`https://api.emirgenjac.com` in production)  |
+| `APP_COOKIE_SAME_SITE` | API | Optional override; prod default is `Lax` |
 | `REACT_APP_SITE_URL` | SPA build | Canonical / Open Graph origin |
 
 ---
